@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+
+# SQLite Database files
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Node / Frontend (for later phases)
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

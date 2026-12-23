@@ -1,0 +1,400 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --paper: #F7F8F6;
+  --surface: #FFFFFF;
+  --ink: #172033;
+  --ink-muted: #4D586B;
+  --rule: #C9CFD8;
+  --rule-light: #DFE3E9;
+
+  /* Brand, buttons, links & cobalt hero block */
+  --cobalt: #2447B3;
+  --cobalt-btn: #2447B3;
+  --cobalt-btn-hover: #1B368A;
+  --cobalt-block: #2447B3;
+  --cobalt-tint: #EBF0FA;
+
+  /* Utilisation zones */
+  --zone-green: #1F7A4D;
+  --zone-green-text: #1F7A4D;
+  --zone-teal: #12857F;
+  --zone-teal-text: #0E756F;
+  --zone-marigold: #F2A93B;
+  --zone-marigold-text: #172033;
+  --zone-red: #B3362B;
+  --zone-red-text: #B3362B;
+  --urgent-tint: #F9EFEE;
+
+  /* Simulator ("what if") */
+  --violet: #6B3FA0;
+  --violet-btn: #6B3FA0;
+  --violet-tint: #F2ECF8;
+
+  /* Highlighter — always dark ink text in both themes */
+  --highlight: #F2E46B;
+  --highlight-ink: #172033;
+
+  /* Jump highlight wash */
+  --jump-wash: #FBF4B4;
+
+  /* Navbar — driven strictly by theme variables (light) */
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --nav-bg-solid: #FFFFFF;
+  --nav-border: rgba(23, 32, 51, 0.10);
+  --nav-inner-border: rgba(255, 255, 255, 0.80);
+  --nav-text: #172033;
+  --nav-inactive: #4A5468;
+  --nav-pill-bg: #2447B3;
+  --nav-pill-text: #FFFFFF;
+  --nav-hover-bg: rgba(36, 71, 179, 0.10);
+  --nav-shadow: 0 8px 28px rgba(23, 32, 51, 0.08), 0 1px 2px rgba(23, 32, 51, 0.05);
+  --nav-focus-ring: #2447B3;
+
+  --chart-grid: #DFE3E9;
+  --chart-axis: #C9CFD8;
+  --chart-tooltip-bg: #172033;
+  --chart-tooltip-text: #FFFFFF;
+
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Schibsted Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #0F1626;
+  --surface: #182238;
+  --ink: #EEF1F7;
+  --ink-muted: #A8B3C7;
+  --rule: #33405A;
+  --rule-light: #253047;
+
+  /* Links use #8FA8FF (7.92:1 on #0F1626); buttons use #2E56CC with white text (6.33:1) */
+  --cobalt: #8FA8FF;
+  --cobalt-btn: #2E56CC;
+  --cobalt-btn-hover: #3B64DF;
+  --cobalt-block: #2242A8;
+  --cobalt-tint: #1E2C4D;
+
+  /* Status colours adjusted for dark-theme WCAG AA contrast */
+  --zone-green: #2A9660;
+  --zone-green-text: #5CD092;
+  --zone-teal: #1EA19A;
+  --zone-teal-text: #4CCDC6;
+  --zone-marigold: #F2A93B;
+  --zone-marigold-text: #F2A93B;
+  --zone-red: #B3362B;
+  --zone-red-text: #FF8E84;
+  --urgent-tint: #341D24;
+
+  /* Simulator ("what if") */
+  --violet: #C5A3F2;
+  --violet-btn: #6B3FA0;
+  --violet-tint: #291E3C;
+
+  /* Highlighter keeps dark ink text */
+  --highlight: #F2E46B;
+  --highlight-ink: #172033;
+
+  --jump-wash: #343622;
+
+  /* Navbar — driven strictly by theme variables (dark) */
+  --nav-bg: rgba(24, 34, 56, 0.72);
+  --nav-bg-solid: #182238;
+  --nav-border: rgba(255, 255, 255, 0.12);
+  --nav-inner-border: rgba(255, 255, 255, 0.08);
+  --nav-text: #EEF1F7;
+  --nav-inactive: #B8C0D4;
+  --nav-pill-bg: #3556C4;
+  --nav-pill-text: #FFFFFF;
+  --nav-hover-bg: rgba(143, 168, 255, 0.16);
+  --nav-shadow: 0 10px 30px rgba(0, 0, 0, 0.36), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --nav-focus-ring: #8FA8FF;
+
+  --chart-grid: #253047;
+  --chart-axis: #33405A;
+  --chart-tooltip-bg: #EEF1F7;
+  --chart-tooltip-text: #0F1626;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nav-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.font-serif-tabular {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+/* Single key figure highlighter mark per screen — ALWAYS dark ink text */
+.figure-highlight {
+  background-color: var(--highlight);
+  color: var(--highlight-ink);
+  padding: 0.08em 0.28em;
+}
+
+/* Non-colour-only diagonal stripe pattern for over-limit (>100%) zones */
+.pattern-overlimit {
+  background-color: var(--zone-red);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.26),
+    rgba(255, 255, 255, 0.26) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+/* Floating glass navbar (the ONE place glassmorphism is allowed) */
+.glass-nav {
+  background-color: var(--nav-bg);
+  color: var(--nav-text);
+  border: 1px solid var(--nav-border);
+  box-shadow: var(--nav-shadow), inset 0 1px 0 var(--nav-inner-border);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-nav {
+    background-color: var(--nav-bg-solid);
+    border-color: var(--rule);
+  }
+}
+
+.nav-brand {
+  color: var(--cobalt);
+}
+
+.nav-link {
+  color: var(--nav-inactive);
+  transition: color 180ms ease;
+}
+
+.nav-link:hover {
+  color: var(--nav-text);
+}
+
+.nav-link--active,
+.nav-link--active:hover {
+  color: var(--nav-pill-text);
+}
+
+.nav-link:focus-visible,
+.nav-theme-btn:focus-visible,
+.nav-avatar:focus-visible,
+.nav-brand:focus-visible {
+  outline: 2px solid var(--nav-focus-ring);
+  outline-offset: 2px;
+}
+
+.nav-theme-btn {
+  color: var(--nav-text);
+  border: 1px solid var(--nav-border);
+  background-color: transparent;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.nav-theme-btn:hover {
+  background-color: var(--nav-hover-bg);
+  color: var(--cobalt);
+}
+
+.nav-avatar {
+  background-color: var(--nav-pill-bg);
+  color: var(--nav-pill-text);
+  transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.nav-avatar:hover {
+  opacity: 0.9;
+}
+
+.nav-avatar--demo {
+  background-color: var(--nav-hover-bg);
+  color: var(--cobalt);
+  border: 1px solid var(--cobalt);
+}
+
+.nav-avatar--demo:hover {
+  background-color: var(--nav-pill-bg);
+  color: var(--nav-pill-text);
+  opacity: 1;
+}
+
+.nav-avatar--current {
+  background-color: var(--nav-text);
+  color: var(--paper);
+  box-shadow: 0 0 0 2px var(--nav-focus-ring);
+}
+
+/* Sliding active pill (iOS tab-bar spring feel) */
+.nav-active-pill {
+  background-color: var(--nav-pill-bg);
+  box-shadow: 0 2px 10px rgba(23, 32, 51, 0.16);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1.28, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1.2, 0.36, 1),
+    opacity 180ms ease;
+  will-change: transform, width;
+}
+
+/* Faint cobalt hover preview, clearly weaker than active pill */
+.nav-hover-pill {
+  background-color: var(--nav-hover-bg);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+
+/* Brief highlight after jumping between a figure and its action */
+.jump-target {
+  scroll-margin-top: 88px;
+  transition: background-color 500ms ease, box-shadow 300ms ease;
+}
+
+.jump-target.is-highlighted {
+  background-color: var(--jump-wash);
+  box-shadow: inset 3px 0 0 var(--cobalt);
+}
+
+/* Restrained motion (150–400ms, user-driven or single initial settle) */
+.ruler-slide {
+  transition:
+    left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.strip-fill {
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes highlighter-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.highlighter-sweep {
+  transform-origin: left center;
+  animation: highlighter-sweep 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes svg-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.connector-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: svg-line-draw 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pen-strike-text {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: 0% 1.5px;
+  transition: background-size 260ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
+}
+
+.pen-strike-text.is-done {
+  background-size: 100% 1.5px;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-active-pill,
+  .nav-hover-pill,
+  .jump-target,
+  .ruler-slide,
+  .strip-fill,
+  .pen-strike-text {
+    transition: none !important;
+  }
+
+  .highlighter-sweep,
+  .connector-draw {
+    animation: none !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Violet slider for Simulator ("what if" values) */
+input[type='range'].violet-slider,
+input[type='range'].ledger-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--rule);
+  outline: none;
+}
+
+input[type='range'].violet-slider::-webkit-slider-thumb,
+input[type='range'].ledger-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--violet);
+  border: 2px solid var(--surface);
+  cursor: pointer;
+}
+
+input[type='range'].violet-slider::-moz-range-thumb,
+input[type='range'].ledger-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--violet);
+  border: 2px solid var(--surface);
+  cursor: pointer;
+}
+
+input[type='range'].violet-slider:focus-visible::-webkit-slider-thumb,
+input[type='range'].ledger-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--violet-tint);
+}
