@@ -1,22 +1,28 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "npm --prefix frontend ci",
-  "buildCommand": "npm --prefix frontend run build",
-  "outputDirectory": "frontend/dist",
-  "functions": {
-    "api/index.py": {
-      "excludeFiles": "{backend/tests/**,backend/.venv/**,backend/*.db,backend/*.db-wal,backend/*.db-shm,backend/__pycache__/**,backend/**/__pycache__/**,docs/**,frontend/node_modules/**,frontend/src/**}"
+  "services": {
+    "backend": {
+      "root": "backend",
+      "framework": "flask",
+      "entrypoint": "wsgi:app"
+    },
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite"
     }
   },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.py"
+      "destination": {
+        "service": "backend"
+      }
     },
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
     }
   ],
   "headers": [

@@ -108,11 +108,14 @@ Three clearly labelled demo profiles can be loaded from the Welcome screen or Da
 
 This repository supports **two** Vercel deployment modes:
 
-1. **Single-project full-stack deploy (zero env vars required)**
+1. **Multi-service Vercel project (Vercel Services — zero env vars required)**
    - Import the repo in Vercel with **Root Directory** set to the repository root (`.`).
-   - Vercel uses [`vercel.json`](vercel.json), [`api/index.py`](api/index.py), and [`requirements.txt`](requirements.txt) to build `frontend/dist` and serve `/api/*` via the Flask Python Serverless Function on the same origin.
-   - Because production builds default to `/api` when `VITE_API_BASE_URL` is unset, no CORS or API URL configuration is needed.
-   - *Important SQLite caveat:* Vercel serverless filesystems are read-only except `/tmp`, and `/tmp` is ephemeral per instance (data resets across cold starts/redeploys and is not shared across concurrent instances). `api/index.py` automatically defaults `DB_PATH` to `/tmp/credpath.db` so the demo runs cleanly without read-only DB errors.
+   - [`vercel.json`](vercel.json) defines two services sharing one domain:
+     - `backend` (`root: "backend"`, `framework: "flask"`, `entrypoint: "wsgi:app"`) — receives `/api/(.*)`
+     - `frontend` (`root: "frontend"`, `framework: "vite"`) — receives `/(.*)`
+   - No internal service bindings are needed because the browser-side SPA calls the public same-origin `/api/*` rewrite, and `backend` does not call any other service.
+   - Test both services together locally with `vercel dev` (or run Flask + Vite separately; Vite's dev proxy forwards `/api` to `http://127.0.0.1:5000`).
+   - *Important SQLite caveat:* Vercel serverless filesystems are read-only except `/tmp`, and `/tmp` is ephemeral per instance (data resets across cold starts/redeploys and is not shared across concurrent instances). `backend/config.py` automatically defaults `DB_PATH` to `/tmp/credpath.db` when `VERCEL` is set so the demo runs cleanly without read-only DB errors.
 
 2. **Frontend-only on Vercel + external persistent backend**
    - Import the repo in Vercel with **Root Directory** set to `frontend`.
