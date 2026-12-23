@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'http://localhost:5000/api';
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ||
+  (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
 
 export class ApiError extends Error {
   constructor(message, { status = 0, code = 'NETWORK_ERROR', details = null } = {}) {
@@ -47,7 +48,7 @@ apiClient.interceptors.response.use(
 
     return Promise.reject(
       new ApiError(
-        'Cannot reach the CredPath backend API. Ensure Flask is running on http://localhost:5000.',
+        `Cannot reach the CredPath API at ${API_BASE_URL}. Please check that the backend service is running and reachable.`,
         { code: 'NETWORK_ERROR' }
       )
     );

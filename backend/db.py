@@ -127,9 +127,11 @@ def connect_db(db_path: str) -> sqlite3.Connection:
     """Open a SQLite connection with foreign keys enabled and dict-like rows."""
     if db_path != ":memory:":
         Path(db_path).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(db_path, timeout=10.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
+    if db_path != ":memory:":
+        conn.execute("PRAGMA journal_mode = WAL;")
     return conn
 
 

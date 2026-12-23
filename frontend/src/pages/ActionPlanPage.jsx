@@ -159,7 +159,7 @@ export default function ActionPlanPage({ defaultView = 'recommendations' }) {
         </h1>
         <div className="border-l-2 border-urgent bg-urgent-tint pl-4 pr-5 py-3.5 space-y-2">
           <p className="font-serif text-[16px] text-ink">
-            Backend unreachable at localhost:5000. Your action plan cannot be loaded right now.
+            Unable to reach the CredPath API. Your action plan cannot be loaded right now.
           </p>
           <button
             type="button"

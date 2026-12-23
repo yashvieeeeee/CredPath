@@ -16,6 +16,8 @@ frontend/.env
 
 # SQLite Database files
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
 backend/data/

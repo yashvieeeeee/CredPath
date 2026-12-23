@@ -57,7 +57,10 @@ def create_app(test_config: dict | None = None) -> Flask:
         g.request_start = time.perf_counter()
 
     @app.after_request
-    def _log_request(response):
+    def _after_request(response):
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         if not app.config.get("TESTING"):
             start = getattr(g, "request_start", None)
             elapsed_ms = round((time.perf_counter() - start) * 1000, 1) if start else 0.0

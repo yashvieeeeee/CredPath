@@ -279,7 +279,7 @@ export function AppLayout({ children }) {
             className="mb-6 bg-zone-red text-white pl-4 pr-4 py-3 flex flex-wrap items-center justify-between gap-3 rounded-[2px]"
           >
             <p className="font-serif text-[14.5px]">
-              Backend unreachable at localhost:5000. Live figures cannot be loaded until the Flask server is running.
+              Unable to reach the CredPath API. Live figures cannot be loaded until the backend service is available.
             </p>
             <button
               type="button"

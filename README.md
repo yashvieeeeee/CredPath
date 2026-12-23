@@ -25,7 +25,7 @@ React + Vite + Tailwind (Frontend)  --HTTP/JSON-->  Flask REST API (Backend)  --
                                                            +-- Pure Python Analysis & Recommendation Engine
 ```
 
-- **Frontend (`frontend/`):** React 18, Vite, Tailwind CSS v3, React Router, Axios, Chart.js (`react-chartjs-2`), Lucide React.
+- **Frontend (`frontend/`):** React 18, Vite, Tailwind CSS v3, React Router, Axios, Chart.js (`react-chartjs-2`).
 - **Backend (`backend/`):** Modular Flask app factory with Blueprints, input validation (`validators.py`), sensitive-key blocking, centralised JSON error envelopes, CORS, and SQLite with `PRAGMA foreign_keys = ON`.
 - **Engine (`backend/services/`):** Pure Python `calculator.py`, `recommender.py`, and `analyzer.py` (fully testable independent of HTTP/Flask).
 
@@ -102,6 +102,62 @@ Three clearly labelled demo profiles can be loaded from the Welcome screen or Da
 
 ---
 
+## Deployment
+
+### Deploy on Vercel (Recommended for Demo)
+
+This repository supports **two** Vercel deployment modes:
+
+1. **Single-project full-stack deploy (zero env vars required)**
+   - Import the repo in Vercel with **Root Directory** set to the repository root (`.`).
+   - Vercel uses [`vercel.json`](vercel.json), [`api/index.py`](api/index.py), and [`requirements.txt`](requirements.txt) to build `frontend/dist` and serve `/api/*` via the Flask Python Serverless Function on the same origin.
+   - Because production builds default to `/api` when `VITE_API_BASE_URL` is unset, no CORS or API URL configuration is needed.
+   - *Important SQLite caveat:* Vercel serverless filesystems are read-only except `/tmp`, and `/tmp` is ephemeral per instance (data resets across cold starts/redeploys and is not shared across concurrent instances). `api/index.py` automatically defaults `DB_PATH` to `/tmp/credpath.db` so the demo runs cleanly without read-only DB errors.
+
+2. **Frontend-only on Vercel + external persistent backend**
+   - Import the repo in Vercel with **Root Directory** set to `frontend`.
+   - Vercel uses [`frontend/vercel.json`](frontend/vercel.json) for SPA deep-link rewrites and security headers.
+   - Set `VITE_API_BASE_URL` in Vercel (e.g. `https://your-api.onrender.com/api`), and set `CORS_ORIGINS` on your backend to your Vercel domain (e.g. `https://your-app.vercel.app`).
+   - Use this option if you need durable SQLite persistence on a mounted disk (Render/Railway/Docker).
+
+### Other platforms
+
+The repository also includes production configs for **Render** (`render.yaml`), **Netlify / Cloudflare Pages** (`frontend/public/_redirects`), **Procfile** hosts (`backend/Procfile`), **Docker** (`backend/Dockerfile`), and **GitHub Actions CI** (`.github/workflows/ci.yml`).
+
+### Environment variables
+
+**Backend (`backend/`):**
+
+| Variable | Example (Production) | Purpose |
+| :--- | :--- | :--- |
+| `FLASK_DEBUG` | `false` | Must be `false` in production (hides tracebacks) |
+| `PORT` | `5000` (usually set by host) | Bind port for Gunicorn |
+| `DB_PATH` | `/var/data/credpath.db` | SQLite file path (parent directory is auto-created) |
+| `CORS_ORIGINS` | `https://your-app.vercel.app` | Comma-separated allowed origins (trailing slashes stripped) |
+
+**Frontend (`frontend/`):**
+
+| Variable | Example (Production) | Purpose |
+| :--- | :--- | :--- |
+| `VITE_API_BASE_URL` | `https://your-api.onrender.com/api` | Base URL for backend API requests (baked in at build time) |
+
+### Platform options
+
+- **Render Blueprint:** Connect the repo in Render and deploy from `render.yaml`, then set `CORS_ORIGINS` on `credpath-api` and `VITE_API_BASE_URL` on `credpath-web` to each other's public URLs.
+- **Separate hosts (e.g. Render/Railway API + Vercel/Netlify frontend):**
+  - Backend root directory: `backend` — start command `gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60` (uses `--workers 1` to keep SQLite writes safe alongside WAL mode). Health check path: `/api/health`.
+  - Frontend root directory: `frontend` — build command `npm ci && npm run build`, output directory `dist`. Both `vercel.json` and `public/_redirects` rewrite deep links (e.g. `/analysis`, `/actions`, `/account`) to `/index.html`.
+- **Docker (backend):**
+
+  ```powershell
+  docker build -t credpath-api backend
+  docker run -p 5000:5000 -e CORS_ORIGINS=https://your-frontend.example.com -v credpath-data:/app/data credpath-api
+  ```
+
+> **SQLite persistence note:** Free PaaS tiers often use ephemeral filesystems that reset on redeploy or spin-down. Mount a persistent volume and point `DB_PATH` to it if you need user data to survive restarts.
+
+---
+
 ## Documentation
 
 - [Product research](docs/01-product-research.md)
@@ -113,4 +169,4 @@ Three clearly labelled demo profiles can be loaded from the Welcome screen or Da
 
 ## Out of Scope for the MVP
 
-Multi-user authentication, PDF credit report parsing, due-date reminders, multi-card payoff optimiser, Docker, and CI deployment.
+Multi-user authentication, PDF credit report parsing, due-date reminders, multi-card payoff optimiser, and managed cloud database migrations.

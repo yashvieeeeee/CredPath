@@ -216,7 +216,7 @@ export default function AnalysisPage() {
         </h1>
         <div className="border-l-2 border-zone-red bg-urgent-tint pl-4 pr-5 py-3.5 space-y-2">
           <p className="font-serif text-[16px] text-ink">
-            Backend unreachable at localhost:5000. Live figures cannot be calculated until the Flask server is running.
+            Unable to reach the CredPath API. Live figures cannot be calculated until the backend service is available.
           </p>
           <button
             type="button"

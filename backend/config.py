@@ -20,7 +20,7 @@ def _parse_bool(value: str | None, default: bool = False) -> bool:
 def _parse_origins(raw: str | None) -> list[str]:
     if not raw:
         return ["http://localhost:5173", "http://127.0.0.1:5173"]
-    return [origin.strip() for origin in raw.split(",") if origin.strip()]
+    return [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
 
 
 class Config:
@@ -30,7 +30,8 @@ class Config:
     TESTING: bool = False
     PORT: int = int(os.getenv("PORT", "5000"))
 
-    _raw_db_path = os.getenv("DB_PATH", "credpath.db")
+    _default_db_path = "/tmp/credpath.db" if os.getenv("VERCEL") else "credpath.db"
+    _raw_db_path = os.getenv("DB_PATH", _default_db_path)
     DB_PATH: str = (
         _raw_db_path
         if _raw_db_path == ":memory:" or os.path.isabs(_raw_db_path)
